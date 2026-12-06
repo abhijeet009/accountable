@@ -28,7 +28,7 @@ It has five sections:
 
 ## Design reference
 
-The design is **mockup C, Command** (`docs/mockups/c-command.html`). It is the visual reference for the dashboard and the pipeline. The other screens are static HTML files in `docs/design/` that use C's sidebar, type, panels and colors. Each file has a Playwright screenshot beside it (1440 × 900, Chrome). They show layout, hierarchy and states, and the sample data in them is illustrative.
+The design is **mockup C, Command** (`docs/mockups/c-command.html`). It is the visual reference for the dashboard and the pipeline. The other screens are static HTML files in `docs/design/` that use C's sidebar, type, panels and colors. Each file has a Playwright screenshot beside it (1440 × 900, Chrome). They show layout, hierarchy and states in light mode, and the sample data in them is illustrative. Dark mode has no mockups of its own; `docs/changes/dark-mode/` has screenshots of the dashboard and the pipeline in both modes.
 
 | Screen | Mockup | Screenshot |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ A record of each change of stage. It holds `deal_id`, `from_stage`, `to_stage` a
 - **FR-4** Each screen has a unique page title, for example "Contacts · Accountable".
 - **FR-5** Keyboard shortcuts: `/` focuses search, `N` opens the new deal form (on a record page, already linked to that record), and `L` logs an activity on the record being viewed. Buttons show their shortcut. Shortcuts are ignored while typing in a field. A "Keyboard shortcuts" item at the bottom of the sidebar lists them and has a switch to turn them off (WCAG 2.1.4).
 - **FR-6** The dashboard's search box finds deals, contacts and organizations, matching as the tables do (FR-10), with up to five of each. Choosing a result opens its page.
-- **FR-7** A dark mode switch (the "Dark mode" button) sits at the bottom of the sidebar, above "Keyboard shortcuts", so it is on every screen. Light is the default. The choice is kept in the browser (`localStorage`) and applied before the first paint, so a reload shows no flash of light. Charts, dialogs, menus and messages follow the mode, and text and interface parts meet NFR-3 in both. "Reset data" does not change it.
+- **FR-7** A dark mode switch (the "Dark mode" button) sits at the bottom of the sidebar, above "Keyboard shortcuts", so it is on every screen. Light is the default. The choice is kept in the browser (`localStorage`) and applied before the first paint, so a reload shows no flash of light. Charts, dialogs, menus and messages follow the mode, and text and interface parts meet NFR-3 in both. Reloading or resetting the data (`npm run seed`, FR-72) does not change it, because it is a display preference and not data.
 
 ### Tables (Organizations, Contacts, Deals)
 - **FR-10** Each table has a search box. The search ignores case and matches any text column the table shows, for example a contact's name, email, job title or organization. Results update as you type, after a 200 ms pause.
@@ -234,7 +234,7 @@ A separate performance seed (`npm run seed -- --large`) creates about 1,000 orga
 | --- | --- |
 | NFR-1 | Works in the latest Google Chrome at 1280px wide and up. Other browsers and phone layouts are out of scope. |
 | NFR-2 | With the large seed, every screen loads and every search shows results in under 1 second on a typical laptop. Tables are paged and searched on the server. Dashboard figures are calculated with SQL aggregates. |
-| NFR-3 | WCAG 2.2 AA. axe finds no violations on any screen. Everything can be done by keyboard, including a non-drag way to change a deal's stage and place. Focus is always visible, form fields are labelled, and contrast is at least 4.5:1 for text and 3:1 for interface parts. |
+| NFR-3 | WCAG 2.2 AA. axe finds no violations on any screen. Everything can be done by keyboard, including a non-drag way to change a deal's stage and place. Focus is always visible, form fields are labelled, and contrast is at least 4.5:1 for text and 3:1 for interface parts, in both light and dark mode. |
 | NFR-4 | Runs offline. Fonts are bundled with the app (`@fontsource`), not loaded from Google Fonts at runtime. |
 | NFR-5 | The browser console shows no errors or warnings during normal use. |
 | NFR-6 | One command (`npm run dev`) works on Mac, Linux and Windows. |
@@ -252,7 +252,7 @@ Accountable doesn't have: sign-in, user accounts or several users; a record of w
 
 ## 2.1 Visual design system
 
-The look follows Accountable's brand guidelines, which take priority over any general design guidance. It has a light mode (the default) and a dark mode, designed for a laptop or desktop screen. The tokens are in `docs/design/styles.css` and are copied into `frontend/src/styles/tokens.css`. The light tokens are in `:root` and the dark ones are in `:root[data-theme='dark']`; components use only tokens, so each mode is defined in one place.
+The look follows Accountable's brand guidelines, which take priority over any general design guidance. It has a light mode (the default) and a dark mode, designed for a laptop or desktop screen. The light tokens are in `docs/design/styles.css` and are copied into `frontend/src/styles/tokens.css`. In that file the light tokens are in `:root` and the dark ones are in `:root[data-theme='dark']`. Components and charts use only tokens, never color values of their own, so each mode is defined in one place. The tables and values in this section are light mode unless they say dark.
 
 **Fonts** (bundled through `@fontsource`):
 - Instrument Sans for all interface text. Weights 400, 500, 600 and 700.
@@ -261,31 +261,31 @@ The look follows Accountable's brand guidelines, which take priority over any ge
 
 Font sizes are in `rem` and the base is 13px (`0.8125rem`), the dense setting from mockup C. The scale is H1 1.25rem/600, body 0.8125rem, small 0.75rem and caption 0.6875rem. Panel titles on the dashboard are small uppercase muted labels with letter spacing.
 
-**Color**
+**Color (light mode)**
 | Role | Token | Value | Use |
 | --- | --- | --- | --- |
 | Page | `--page` | `#F0F4F5` | App background |
 | Panel | `--panel` | `#FFFFFF` | Cards, tables, dialogs |
-| Ink | `--midnight` | `#073B4C` | Text, sidebar background |
+| Ink | `--ink` (`--midnight`) | `#073B4C` | Text. Midnight itself is also the sidebar background in both modes |
 | Muted ink | `--ink-muted` | `#4E6B75` | Labels and secondary text (contrast at least 4.5:1) |
 | Primary action | `--sea-green` | `#06D6A0`, Midnight text | Main buttons and the active nav icon |
 | Information / links | `--cerulean-text` | `#0E7397` | Links and focus ring (`#118AB2`) |
 | Alert | `--raspberry` | `#EF476F`, white text | Delete buttons, late deals, overdue items, errors (as `#C42A50` for text) |
 | Text versions | `--sea-green-text` `#03775A`, `--marigold-text` `#8A5A00`, `--coral-text` `#A8432A` | | Darker shades for small text on light backgrounds, as the brand requires |
 
-**Dark mode.** The page is `#04232E` and panels are black, per the brand. Text is Sea Mist `#CDD8DB`, muted text is `#9DB4BC`, and the accents are lightened for text (Sea Green `#06D6A0`, Marigold `#FFC145`, Coral `#F78C6B`, Cerulean `#4DB8DB`, Raspberry `#FF7A97`) with dark tints behind chips. The sidebar stays Midnight. Tooltips, toasts and menus use `#0D4D63` with white text.
+**Dark mode.** Following the brand, the page is `#04232E` and panels and cards are black, with the same 12px radius and no outlines. Text is Sea Mist `#CDD8DB` and muted text is `#9DB4BC`. The accents are lightened for text, as the brand asks (Sea Green `#06D6A0`, Marigold `#FFC145`, Coral `#F78C6B`, Cerulean `#4DB8DB` for links, Raspberry `#FF7A97`), with dark tints behind chips and the overdue figure. Table rules are `#12333D`, field borders `#2B4650`, and the shadow is black. The sidebar stays Midnight. Tooltips, toasts, menus and the active segment are `#0D4D63` with white text. The Primary button, the Won chip and the solid Delete button look the same as in light mode. Both modes meet the contrast rules in NFR-3.
 
 **Stage colors.** The four open stages are a Midnight ramp that darkens as a deal moves forward: New `#9DB4BC`, Qualified `#6A8D99`, Proposal `#3A6676`, Negotiation `#073B4C`. Won is Sea Green `#06D6A0` and Lost is Raspberry `#EF476F`. In dark mode the open stages run the other way, brightening as a deal moves forward (New `#3A6676`, Qualified `#6A8D99`, Proposal `#9DB4BC`, Negotiation `#CDD8DB`), so each stands out on black. A stage is always shown with its name, never by color alone.
 
-**Highlight.** Marigold `#FFC145` marks "now": the current month in both charts, and the drop slot on the pipeline. Labels in Marigold use the darker `#8A5A00`.
+**Highlight.** Marigold `#FFC145` marks "now": the current month in both charts, and the drop slot on the pipeline. Labels in Marigold use the darker `#8A5A00` (in dark mode, Marigold itself).
 
 **Status chips:** Lead in Cerulean, Qualified in Marigold, Customer in Sea Green. Each is a tinted background with darker text.
 
-**Charts:** revenue won is a Midnight line with full-dollar labels, and the current month is a Marigold band with a Marigold point. Deals won uses horizontal bars in `#3A6676`, with the current month in Marigold. The funnel uses the stage ramp. There are no gradients.
+**Charts:** revenue won is a Midnight line with full-dollar labels, and the current month is a Marigold band with a Marigold point. Deals won uses horizontal bars in `#3A6676`, with the current month in Marigold. The funnel uses the stage ramp. In dark mode the revenue line and the point labels are Sea Mist, the bars are `#6A8D99` and the current-month band is a dark Marigold tint. There are no gradients.
 
 **Surfaces:** panels have a 12px radius and a soft shadow, with no outlines and no borders on one edge. Table rows are separated by 1px `#E3EAEC` rules. The six key figures share one panel, with thin dividers between them. The sidebar is Midnight with Sea Mist icons, so there is no line at the top of the page.
 
-**Focus:** a 2px Cerulean ring with a 2px white gap (`--focus`) on every interactive element. It is never removed.
+**Focus:** a 2px Cerulean ring with a 2px gap in the panel color, white in light mode and black in dark mode (`--focus`), on every interactive element. It is never removed.
 
 **Tone:** short labels such as "New deal", "Log call" and "Save deal". No exclamation marks and no jargon. Empty states say what happened and what to do next.
 
@@ -306,18 +306,18 @@ The header has a compact title and date, the search box (`/`), Log activity (`L`
 Everything fits on one 1440 × 900 screen.
 
 ### Tables (`design/organizations.png`, `contacts.png`, `deals.png`)
-A toolbar sits above a white table panel. It holds the search box on the left, filters (on Contacts) and a count of matching records on the right. The headings are small uppercase muted text, and the sorted column shows an arrow. Numeric columns are right-aligned in mono. Row actions are icon buttons with labels for screen readers. The footer holds the paging controls. The empty search state is shown in `contacts.png`.
+A toolbar sits above a table panel. It holds the search box on the left, filters (on Contacts) and a count of matching records on the right. The headings are small uppercase muted text, and the sorted column shows an arrow. Numeric columns are right-aligned in mono. Row actions are icon buttons with labels for screen readers. The footer holds the paging controls. The empty search state is shown in `contacts.png`.
 
 ### Record pages (`design/organization-detail.png`, `contact-detail.png`, `deal-detail.png`)
 The details panel is on the left. The timeline or related lists are on the right. The timeline has a vertical guide line with an icon for each type: Call in Sea Green, Email in Cerulean, Note in Marigold, stage change in gray. Activities sit on tinted cards, while stage changes are a lighter single line, so the conversations stand out. The composer sits above the timeline. The deal page adds a stage stepper and a strip of four figures.
 
 ### Pipeline (`mockups/c-command-pipeline.png`)
-The header gives the open value, expected revenue and deal count in one line, with the keyboard hints and New deal. A thin bar under the header shows each open stage's share of the value. The six white columns each have a header with the stage, the count, the value and expected revenue. The Won and Lost columns are slightly faded to show that they are closed.
+The header gives the open value, expected revenue and deal count in one line, with the keyboard hints and New deal. A thin bar under the header shows each open stage's share of the value. The six columns each have a header with the stage, the count, the value and expected revenue. The Won and Lost columns are slightly faded to show that they are closed.
 
 Cards are compact rows. Each has a 3px stage-colored bar, the name and value on one line, and the organization and close date below. A late card has a Raspberry bar and a red "LATE" date. While a card is dragged, a Marigold drop slot shows where it will land. A focused card shows its "Move to" menu button.
 
 ### Dialogs (`design/deal-form.png`, `delete-confirm.png`)
-Dialogs are 560px wide and centered over a dimmed Midnight background. Forms use two columns, and long fields span both. Each error shows under its field, as the deal form does with an empty name, a probability over 100 and a negative value. The delete confirmation uses a Cerulean callout to explain that linked records are kept, and a Raspberry button for the delete itself.
+Dialogs are 560px wide, in the panel color, and centered over a dimmed Midnight background in both modes. Forms use two columns, and long fields span both. Each error shows under its field, as the deal form does with an empty name, a probability over 100 and a negative value. The delete confirmation uses a Cerulean callout to explain that linked records are kept, and a Raspberry button for the delete itself.
 
 ## 2.4 Frontend architecture
 
@@ -332,7 +332,7 @@ Dialogs are 560px wide and centered over a dimmed Midnight background. Forms use
 
 Code is grouped by area, not by layer:
 - `src/features/<area>/` holds that area's pages, forms, Zod schema (`schema.ts`) and query hooks (`api.ts`). The areas are `organizations`, `contacts`, `deals` (with `pipeline/`), `activities` and `dashboard`.
-- `src/ui/` holds general UI only: Sidebar, PageHeader, Dialog, ConfirmDelete, DataTable, Field, RecordPicker, Toast, Icon, Shortcuts and NotFound.
+- `src/ui/` holds general UI only: Sidebar, PageHeader, Dialog, ConfirmDelete, DataTable, Field, RecordPicker, Toast, Icon, Shortcuts, Theme and NotFound.
 - `src/lib/` holds the fetch client (`api.ts`), the API types generated from the backend (`api-types.ts`, written by `npm run gen:api`, never edited by hand), messages and `format.ts`.
 - `src/router.tsx` has every route and the page shell, and `src/main.tsx` is the entry point.
 
