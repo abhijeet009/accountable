@@ -4,7 +4,10 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { renderWithApp } from '../test-utils';
 import { Sidebar } from './Sidebar';
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  delete document.documentElement.dataset.theme;
+});
 
 describe('Sidebar', () => {
   it('FR-1 links every section by name and marks the current one', () => {
@@ -54,5 +57,18 @@ describe('Sidebar', () => {
     const closeButtons = within(dialog).getAllByRole('button', { name: 'Close' });
     await user.click(closeButtons[closeButtons.length - 1]!);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('switches to dark mode and back, and keeps the choice', async () => {
+    const user = userEvent.setup();
+    renderWithApp(<Sidebar />);
+    const toggle = screen.getByRole('button', { name: 'Dark mode' });
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(localStorage.getItem('accountable.theme')).toBe('dark');
+    await user.click(toggle);
+    expect(document.documentElement.dataset.theme).toBe('light');
   });
 });

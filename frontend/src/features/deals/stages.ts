@@ -22,13 +22,24 @@ export const USUAL_PROBABILITY: Record<Stage, number> = {
   lost: 0,
 };
 
+// Tokens, so the colors follow the mode (styles/tokens.css).
 export const STAGE_COLOR: Record<Stage, string> = {
-  new: '#9DB4BC',
-  qualified: '#6A8D99',
-  proposal: '#3A6676',
-  negotiation: '#073B4C',
-  won: '#06D6A0',
-  lost: '#EF476F',
+  new: 'var(--stage-new)',
+  qualified: 'var(--stage-qualified)',
+  proposal: 'var(--stage-proposal)',
+  negotiation: 'var(--stage-negotiation)',
+  won: 'var(--stage-won)',
+  lost: 'var(--stage-lost)',
+};
+
+/** Text that stays readable on a stage's color. */
+export const STAGE_TEXT_COLOR: Record<Stage, string> = {
+  new: 'var(--on-stage-new)',
+  qualified: 'var(--on-stage-qualified)',
+  proposal: 'var(--on-stage-proposal)',
+  negotiation: 'var(--on-stage-negotiation)',
+  won: 'var(--midnight)',
+  lost: 'var(--midnight)',
 };
 
 export const isOpen = (stage: Stage) => OPEN_STAGES.includes(stage);

@@ -31,6 +31,25 @@
   --ink-muted: #4e6b75;
   --ink-faint: #7c939a; /* icons and rules only: under 4.5:1 for text */
   --rule: #e3eaec;
+  --field-border: #d5dfe2;
+  --placeholder: #6b848c;
+  --row-hover: #fafcfc;
+  --key-edge: var(--sea-mist);
+  --switch-off: #b9c8cd;
+  --panel-closed: rgba(255, 255, 255, 0.62);
+  --chart-line: var(--midnight);
+  --chart-bar: #3a6676;
+  --chart-cursor: #cdd8db;
+  --chart-cursor-fill: rgba(7, 59, 76, 0.05);
+  --chart-band: var(--marigold-tint);
+
+  /* Small dark surfaces (tooltips, toasts, menus, the active segment) with light text */
+  --inverse-bg: var(--midnight);
+  --inverse-ink: #ffffff;
+
+  /* The same in both modes: solid buttons that carry white or Midnight text */
+  --danger-solid: #c42a50;
+  --switch-on: #03775a;
 
   /* Pipeline stages: open stages are a Midnight ramp, Won is Sea Green, Lost is Raspberry */
   --stage-new: #9db4bc;
@@ -39,13 +58,71 @@
   --stage-negotiation: #073b4c;
   --stage-won: #06d6a0;
   --stage-lost: #ef476f;
+  /* Text on a funnel band, and the halo that keeps it readable on the mid-tone band */
+  --on-stage-new: var(--midnight);
+  --on-stage-qualified: #ffffff;
+  --on-stage-proposal: #ffffff;
+  --on-stage-negotiation: #ffffff;
+  --stage-halo: rgba(7, 59, 76, 0.6);
 
   --radius: 12px;
   --radius-sm: 8px;
   --shadow: 0 1px 2px rgba(7, 59, 76, 0.05), 0 4px 16px rgba(7, 59, 76, 0.05);
-  --focus: 0 0 0 2px #ffffff, 0 0 0 4px var(--cerulean);
+  --focus-gap: #ffffff;
+  --focus: 0 0 0 2px var(--focus-gap), 0 0 0 4px var(--cerulean);
 
   --font-sans: 'Instrument Sans', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Dark mode: page and panels from the brand skill, accents lightened for dark backgrounds. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --sea-green-text: #06d6a0;
+  --marigold-text: #ffc145;
+  --coral-text: #f78c6b;
+  --cerulean-text: #4db8db;
+  --raspberry-text: #ff7a97;
+
+  --sea-green-tint: #0a3a30;
+  --marigold-tint: #3a2c08;
+  --coral-tint: #3d1f15;
+  --cerulean-tint: #0a2f3d;
+  --raspberry-tint: #3d1220;
+
+  --page: #04232e;
+  --panel: #000000;
+  --sunken: #0a1a20;
+  --ink: var(--sea-mist);
+  --ink-muted: #9db4bc;
+  --ink-faint: #5f7a83;
+  --rule: #12333d;
+  --field-border: #2b4650;
+  --placeholder: #8aa3ab;
+  --row-hover: #07141a;
+  --key-edge: #12333d;
+  --switch-off: #4a6670;
+  --panel-closed: rgba(0, 0, 0, 0.55);
+  --chart-line: var(--sea-mist);
+  --chart-bar: #6a8d99;
+  --chart-cursor: #2b4650;
+  --chart-cursor-fill: rgba(205, 216, 219, 0.08);
+
+  --inverse-bg: #0d4d63;
+
+  /* The open stages brighten as a deal moves forward, so each stands out on black */
+  --stage-new: #3a6676;
+  --stage-qualified: #6a8d99;
+  --stage-proposal: #9db4bc;
+  --stage-negotiation: #cdd8db;
+  --on-stage-new: #ffffff;
+  --on-stage-qualified: #000000;
+  --on-stage-proposal: #000000;
+  --on-stage-negotiation: #000000;
+  --stage-halo: transparent;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
+  --focus-gap: #000000;
 }

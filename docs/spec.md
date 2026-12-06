@@ -137,6 +137,7 @@ A record of each change of stage. It holds `deal_id`, `from_stage`, `to_stage` a
 - **FR-4** Each screen has a unique page title, for example "Contacts · Accountable".
 - **FR-5** Keyboard shortcuts: `/` focuses search, `N` opens the new deal form (on a record page, already linked to that record), and `L` logs an activity on the record being viewed. Buttons show their shortcut. Shortcuts are ignored while typing in a field. A "Keyboard shortcuts" item at the bottom of the sidebar lists them and has a switch to turn them off (WCAG 2.1.4).
 - **FR-6** The dashboard's search box finds deals, contacts and organizations, matching as the tables do (FR-10), with up to five of each. Choosing a result opens its page.
+- **FR-7** A dark mode switch (the "Dark mode" button) sits at the bottom of the sidebar, above "Keyboard shortcuts", so it is on every screen. Light is the default. The choice is kept in the browser (`localStorage`) and applied before the first paint, so a reload shows no flash of light. Charts, dialogs, menus and messages follow the mode, and text and interface parts meet NFR-3 in both. "Reset data" does not change it.
 
 ### Tables (Organizations, Contacts, Deals)
 - **FR-10** Each table has a search box. The search ignores case and matches any text column the table shows, for example a contact's name, email, job title or organization. Results update as you type, after a 200 ms pause.
@@ -243,7 +244,7 @@ A separate performance seed (`npm run seed -- --large`) creates about 1,000 orga
 
 ## 1.8 Not in the product
 
-Accountable doesn't have: sign-in, user accounts or several users; a record of who did what; access from anywhere but the computer it runs on; dark mode; phone layouts; AI features; email, calendar and phone integrations; currencies other than US dollars; reports beyond the dashboard; tags and custom fields; changing the pipeline stages; importing and exporting data.
+Accountable doesn't have: sign-in, user accounts or several users; a record of who did what; access from anywhere but the computer it runs on; following the device's dark mode setting; phone layouts; AI features; email, calendar and phone integrations; currencies other than US dollars; reports beyond the dashboard; tags and custom fields; changing the pipeline stages; importing and exporting data.
 
 ---
 
@@ -251,7 +252,7 @@ Accountable doesn't have: sign-in, user accounts or several users; a record of w
 
 ## 2.1 Visual design system
 
-The look follows Accountable's brand guidelines, which take priority over any general design guidance. It is light mode, designed for a laptop or desktop screen. The tokens are in `docs/design/styles.css` and are copied into `frontend/src/styles/tokens.css`.
+The look follows Accountable's brand guidelines, which take priority over any general design guidance. It has a light mode (the default) and a dark mode, designed for a laptop or desktop screen. The tokens are in `docs/design/styles.css` and are copied into `frontend/src/styles/tokens.css`. The light tokens are in `:root` and the dark ones are in `:root[data-theme='dark']`; components use only tokens, so each mode is defined in one place.
 
 **Fonts** (bundled through `@fontsource`):
 - Instrument Sans for all interface text. Weights 400, 500, 600 and 700.
@@ -272,7 +273,9 @@ Font sizes are in `rem` and the base is 13px (`0.8125rem`), the dense setting fr
 | Alert | `--raspberry` | `#EF476F`, white text | Delete buttons, late deals, overdue items, errors (as `#C42A50` for text) |
 | Text versions | `--sea-green-text` `#03775A`, `--marigold-text` `#8A5A00`, `--coral-text` `#A8432A` | | Darker shades for small text on light backgrounds, as the brand requires |
 
-**Stage colors.** The four open stages are a Midnight ramp that darkens as a deal moves forward: New `#9DB4BC`, Qualified `#6A8D99`, Proposal `#3A6676`, Negotiation `#073B4C`. Won is Sea Green `#06D6A0` and Lost is Raspberry `#EF476F`. A stage is always shown with its name, never by color alone.
+**Dark mode.** The page is `#04232E` and panels are black, per the brand. Text is Sea Mist `#CDD8DB`, muted text is `#9DB4BC`, and the accents are lightened for text (Sea Green `#06D6A0`, Marigold `#FFC145`, Coral `#F78C6B`, Cerulean `#4DB8DB`, Raspberry `#FF7A97`) with dark tints behind chips. The sidebar stays Midnight. Tooltips, toasts and menus use `#0D4D63` with white text.
+
+**Stage colors.** The four open stages are a Midnight ramp that darkens as a deal moves forward: New `#9DB4BC`, Qualified `#6A8D99`, Proposal `#3A6676`, Negotiation `#073B4C`. Won is Sea Green `#06D6A0` and Lost is Raspberry `#EF476F`. In dark mode the open stages run the other way, brightening as a deal moves forward (New `#3A6676`, Qualified `#6A8D99`, Proposal `#9DB4BC`, Negotiation `#CDD8DB`), so each stands out on black. A stage is always shown with its name, never by color alone.
 
 **Highlight.** Marigold `#FFC145` marks "now": the current month in both charts, and the drop slot on the pipeline. Labels in Marigold use the darker `#8A5A00`.
 
@@ -381,6 +384,7 @@ Code is grouped by area, not by layer:
 | --- | --- | --- |
 | Starting the app, the shell, URLs and titles | FR-1 to FR-4, FR-70, FR-71, NFR-1 | `e2e/smoke.spec.ts`, `backend/tests/test_db.py` |
 | Shortcuts | FR-5 | `ui/Shortcuts.test.tsx` |
+| Dark mode | FR-7 | `ui/Sidebar.test.tsx`, `e2e/dark-mode.spec.ts` |
 | Tables, forms and deletes | FR-10 to FR-25 | `test_listing.py`, `test_validation.py`, `test_deletes.py`, `DataTable.test.tsx`, `schema.test.ts`, `e2e/organizations`, `contacts` and `deals` specs |
 | Data kept and reset | FR-72, FR-73 | `test_seed.py`, `e2e/persistence.spec.ts` |
 | Record pages, timelines and follow-ups | FR-30 to FR-42, BR-7, BR-9 | `test_activities.py`, `test_followups.py`, `test_timeline.py`, `e2e/timeline.spec.ts` |

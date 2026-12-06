@@ -1,10 +1,11 @@
 // The 64px icon sidebar (FR-1): the product mark, icon links with names and tooltips,
-// and the keyboard shortcuts item at the bottom (FR-5).
+// and the dark mode toggle and keyboard shortcuts item at the bottom (FR-5).
 import * as Tooltip from '@radix-ui/react-tooltip';
 import { useState, type ReactElement } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Icon, type IconName } from './Icon';
 import { ShortcutsDialog } from './Shortcuts';
+import { useTheme } from './Theme';
 
 const NAV: [IconName, string, string][] = [
   ['dashboard', 'Dashboard', '/'],
@@ -27,6 +28,23 @@ function Tip({ label, children }: { label: string; children: ReactElement }) {
   );
 }
 
+function ThemeToggle() {
+  const { theme, setTheme } = useTheme();
+  const dark = theme === 'dark';
+  return (
+    <Tip label="Dark mode">
+      <button
+        type="button"
+        aria-label="Dark mode"
+        aria-pressed={dark}
+        onClick={() => setTheme(dark ? 'light' : 'dark')}
+      >
+        <Icon name={dark ? 'sun' : 'moon'} />
+      </button>
+    </Tip>
+  );
+}
+
 export function Sidebar() {
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   return (
@@ -46,6 +64,7 @@ export function Sidebar() {
         ))}
       </nav>
       <div className="sidebar-foot">
+        <ThemeToggle />
         <Tip label="Keyboard shortcuts">
           <button
             type="button"

@@ -17,17 +17,19 @@ import {
 } from 'recharts';
 import type { Schemas } from '../../lib/api';
 import { money, moneyShort, plural } from '../../lib/format';
-import { STAGE_COLOR, STAGE_LABEL } from '../deals/stages';
+import { STAGE_COLOR, STAGE_LABEL, STAGE_TEXT_COLOR } from '../deals/stages';
 
 type Month = Schemas['MonthFigure'];
 type Funnel = Schemas['ColumnTotals'][];
 
-const MIDNIGHT = '#073B4C';
-const MARIGOLD = '#FFC145';
-const MARIGOLD_TINT = '#FFF2D6';
-const MARIGOLD_TEXT = '#8A5A00';
-const BAR = '#3A6676';
-const MUTED = '#4E6B75';
+// Colors are tokens (styles/tokens.css), so the charts follow the mode.
+const LINE = 'var(--chart-line)';
+const MARIGOLD = 'var(--marigold)';
+const MARIGOLD_BAND = 'var(--chart-band)';
+const MARIGOLD_TEXT = 'var(--marigold-text)';
+const BAR = 'var(--chart-bar)';
+const MUTED = 'var(--ink-muted)';
+const INK = 'var(--ink)';
 const tick = { fontFamily: 'var(--font-mono)', fontSize: 10.5, fill: MUTED };
 
 function Tip({
@@ -81,9 +83,9 @@ export function RevenueChart({ months }: { months: Month[] }) {
             accessibilityLayer
             title={summary}
           >
-            <CartesianGrid vertical={false} stroke="#E6ECEE" />
+            <CartesianGrid vertical={false} stroke="var(--rule)" />
             {current && (
-              <ReferenceLine x={current} stroke={MARIGOLD_TINT} strokeWidth={64} zIndex={-90} />
+              <ReferenceLine x={current} stroke={MARIGOLD_BAND} strokeWidth={64} zIndex={-90} />
             )}
             <XAxis
               dataKey="label"
@@ -112,11 +114,11 @@ export function RevenueChart({ months }: { months: Month[] }) {
               tick={tick}
               tickFormatter={(v: number) => moneyShort(v)}
             />
-            <Tooltip content={<Tip kind="money" />} cursor={{ stroke: '#CDD8DB' }} />
+            <Tooltip content={<Tip kind="money" />} cursor={{ stroke: 'var(--chart-cursor)' }} />
             <Line
               type="linear"
               dataKey="revenue"
-              stroke={MIDNIGHT}
+              stroke={LINE}
               strokeWidth={2.5}
               isAnimationActive={false}
               dot={(p: {
@@ -132,14 +134,14 @@ export function RevenueChart({ months }: { months: Month[] }) {
                     cy={p.cy}
                     r={6}
                     fill={MARIGOLD}
-                    stroke={MIDNIGHT}
+                    stroke={LINE}
                     strokeWidth={2.5}
                   />
                 ) : (
-                  <circle key={p.index} cx={p.cx} cy={p.cy} r={3.5} fill={MIDNIGHT} />
+                  <circle key={p.index} cx={p.cx} cy={p.cy} r={3.5} fill={LINE} />
                 )
               }
-              activeDot={{ r: 5, fill: MIDNIGHT }}
+              activeDot={{ r: 5, fill: LINE }}
             >
               <LabelList
                 dataKey="revenue"
@@ -149,7 +151,7 @@ export function RevenueChart({ months }: { months: Month[] }) {
                 style={{
                   fontFamily: 'var(--font-mono)',
                   fontSize: 10.5,
-                  fill: MIDNIGHT,
+                  fill: INK,
                   fontWeight: 600,
                 }}
               />
@@ -204,7 +206,7 @@ export function DealsWonChart({ months }: { months: Month[] }) {
                 );
               }}
             />
-            <Tooltip content={<Tip kind="count" />} cursor={{ fill: 'rgba(7,59,76,.05)' }} />
+            <Tooltip content={<Tip kind="count" />} cursor={{ fill: 'var(--chart-cursor-fill)' }} />
             <Bar dataKey="deals" radius={4} barSize={20} isAnimationActive={false}>
               {data.map((m) => (
                 <Cell key={m.label} fill={m.current ? MARIGOLD : BAR} />
@@ -215,7 +217,7 @@ export function DealsWonChart({ months }: { months: Month[] }) {
                 style={{
                   fontFamily: 'var(--font-mono)',
                   fontSize: 10.5,
-                  fill: MIDNIGHT,
+                  fill: INK,
                   fontWeight: 600,
                 }}
               />
@@ -248,10 +250,9 @@ export function FunnelChart({ funnel }: { funnel: Funnel }) {
         {funnel.map((f, i) => {
           const [l, r, br, bl] = bands[i]!;
           const top = 4 + i * 54;
-          const dark = i > 0;
           const halo =
             i === 1
-              ? { stroke: 'rgba(7,59,76,.6)', strokeWidth: 3, paintOrder: 'stroke' as const }
+              ? { stroke: 'var(--stage-halo)', strokeWidth: 3, paintOrder: 'stroke' as const }
               : {};
           return (
             <g key={f.stage}>
@@ -267,7 +268,7 @@ export function FunnelChart({ funnel }: { funnel: Funnel }) {
                   fontFamily: 'var(--font-mono)',
                   fontWeight: 700,
                   fontSize: 11,
-                  fill: dark ? '#fff' : MIDNIGHT,
+                  fill: STAGE_TEXT_COLOR[f.stage],
                   ...halo,
                 }}
               >
@@ -281,7 +282,7 @@ export function FunnelChart({ funnel }: { funnel: Funnel }) {
                   fontFamily: 'var(--font-mono)',
                   fontWeight: 500,
                   fontSize: 11,
-                  fill: dark ? '#fff' : MIDNIGHT,
+                  fill: STAGE_TEXT_COLOR[f.stage],
                   ...halo,
                 }}
               >

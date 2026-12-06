@@ -262,7 +262,7 @@ export function DashboardPage() {
                 <h2 id="h-revenue">Revenue won · last 6 months</h2>
                 <div className="legend" aria-hidden="true">
                   <span>
-                    <i style={{ background: 'var(--midnight)' }} />
+                    <i style={{ background: 'var(--chart-line)' }} />
                     Revenue won
                   </span>
                   <span>

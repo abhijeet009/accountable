@@ -64,9 +64,8 @@ export function PipelinePage() {
         <h1>Pipeline</h1>
         {totals && (
           <span className="date" data-testid="board-totals">
-            OPEN <b style={{ color: 'var(--midnight)' }}>{money(totals.value)}</b> · EXPECTED{' '}
-            <b style={{ color: 'var(--midnight)' }}>{money(totals.expected)}</b> · {totals.count}{' '}
-            DEALS
+            OPEN <b style={{ color: 'var(--ink)' }}>{money(totals.value)}</b> · EXPECTED{' '}
+            <b style={{ color: 'var(--ink)' }}>{money(totals.expected)}</b> · {totals.count} DEALS
           </span>
         )}
         <span className="spacer" />

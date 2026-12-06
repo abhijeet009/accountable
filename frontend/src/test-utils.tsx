@@ -6,6 +6,7 @@ import type { ReactElement } from 'react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { vi } from 'vitest';
 import { ShortcutsProvider } from './ui/Shortcuts';
+import { ThemeProvider } from './ui/Theme';
 import { ToastProvider } from './ui/Toast';
 
 type Route = { path: string; element: ReactElement };
@@ -20,13 +21,15 @@ export function renderRoutes(routes: Route[], url = routes[0].path) {
   });
   const view = render(
     <QueryClientProvider client={queryClient}>
-      <ShortcutsProvider>
-        <ToastProvider>
-          <Tooltip.Provider>
-            <RouterProvider router={router} />
-          </Tooltip.Provider>
-        </ToastProvider>
-      </ShortcutsProvider>
+      <ThemeProvider>
+        <ShortcutsProvider>
+          <ToastProvider>
+            <Tooltip.Provider>
+              <RouterProvider router={router} />
+            </Tooltip.Provider>
+          </ToastProvider>
+        </ShortcutsProvider>
+      </ThemeProvider>
     </QueryClientProvider>,
   );
   return { ...view, router, queryClient };

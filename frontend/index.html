@@ -9,6 +9,13 @@
       content="Accountable: a simple CRM for organizations, contacts, deals and the sales pipeline."
     />
     <title>Accountable</title>
+    <script>
+      // Apply the saved mode before the first paint (see src/ui/Theme.tsx).
+      try {
+        if (localStorage.getItem('accountable.theme') === 'dark')
+          document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
