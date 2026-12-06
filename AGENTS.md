@@ -25,6 +25,10 @@ When a change is finished, update `docs/spec.md` so it describes the product wit
 
 Update `docs/STATUS.md` when you finish a piece of work
 
+## Deploy
+
+At Deploy, after the review fixes and before the merge, follow `docs/IMPROVE.md`.
+
 ## Testing
 
 `npm test` is the one command that proves the app works. Run it before calling any piece of work done.
