@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacts · Accountable</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" data-active="contacts"></aside>
+  <main class="main">
+    <header class="page-head">
+      <div><h1>Contacts</h1><p>Leads, qualified contacts and customers</p></div>
+      <button class="btn btn-primary"><i data-icon="plus"></i>New contact</button>
+    </header>
+
+    <div class="toolbar">
+      <label class="search"><i data-icon="search"></i><input class="input" type="search" value="kest" aria-label="Search contacts"></label>
+      <div class="segmented" role="group" aria-label="Filter by status">
+        <button aria-pressed="true">All<span class="count">3</span></button>
+        <button aria-pressed="false">Leads<span class="count">1</span></button>
+        <button aria-pressed="false">Qualified<span class="count">1</span></button>
+        <button aria-pressed="false">Customers<span class="count">1</span></button>
+      </div>
+      <span class="spacer"></span>
+      <span class="muted">3 of 186 contacts match “kest”</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th aria-sort="ascending"><button>Name <span class="sort"><i data-icon="sortdown"></i></span></button></th>
+            <th><button>Organization</button></th>
+            <th><button>Job title</button></th>
+            <th><button>Email</button></th>
+            <th><button>Phone</button></th>
+            <th><button>Status</button></th>
+            <th><span hidden>Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a class="primary" href="contact-detail.html">Elena Ortiz</a></td><td><a href="organization-detail.html">Kestrel Analytics</a></td><td>Head of Operations</td><td>elena@kestrel.io</td><td class="mono">(415) 555-0142</td><td><span class="chip chip-qualified">Qualified</span></td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit Elena Ortiz"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete Elena Ortiz"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="contact-detail.html">Jonah Fields</a></td><td><a href="organization-detail.html">Kestrel Analytics</a></td><td>CFO</td><td>jonah.fields@kestrel.io</td><td class="mono">(415) 555-0188</td><td><span class="chip chip-customer">Customer</span></td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="contact-detail.html">Ravi Menon</a></td><td><a href="organization-detail.html">Kestrel Analytics</a></td><td>Data Engineer</td><td>ravi@kestrel.io</td><td class="mono">(415) 555-0107</td><td><span class="chip chip-lead">Lead</span></td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+        </tbody>
+      </table>
+      <div class="table-foot"><span>Showing 3 of 3</span><span></span></div>
+    </div>
+
+    <h2 style="margin:2rem 0 .75rem">Empty search result</h2>
+    <div class="table-wrap">
+      <div style="padding:3rem;text-align:center">
+        <div class="type-icon t-stage" style="margin:0 auto .75rem;width:40px;height:40px"><i data-icon="search"></i></div>
+        <h3>No results found</h3>
+        <p class="muted" style="margin:.25rem 0 1rem">No contacts match “zebra”. Check the spelling or clear the search.</p>
+        <button class="btn">Clear search</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>

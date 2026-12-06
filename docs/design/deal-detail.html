@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind route planning · Accountable</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .stepper { display: grid; grid-template-columns: repeat(6, 1fr); gap: .375rem; margin-bottom: 1rem; }
+  .stepper div { padding: .5rem .625rem; border-radius: var(--radius-sm); background: var(--sunken); font-size: .8125rem; font-weight: 600; color: var(--ink-muted); text-align: center; }
+  .stepper .done { background: var(--cerulean-tint); color: var(--cerulean-text); }
+  .stepper .current { background: var(--stage-negotiation); color: #fff; }
+  .follow svg { width: 12px; height: 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" data-active="deals"></aside>
+  <main class="main">
+    <div class="crumbs"><a href="deals.html">Deals</a> / Northwind route planning</div>
+    <header class="page-head">
+      <div><h1>Northwind route planning</h1><p><a href="organization-detail.html">Northwind Logistics</a> · Main contact <a href="contact-detail.html">Marcus Bell</a></p></div>
+      <div style="display:flex;gap:.5rem;align-items:center"><span class="chip chip-late">Late · expected Nov 22</span><button class="btn"><i data-icon="edit"></i>Edit</button><button class="btn"><i data-icon="trash"></i>Delete</button></div>
+    </header>
+
+    <section class="panel" style="margin-bottom:1rem">
+      <div class="stepper" aria-label="Stage">
+        <div class="done">New</div><div class="done">Qualified</div><div class="done">Proposal</div><div class="current" aria-current="step">Negotiation</div><div>Won</div><div>Lost</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem">
+        <div><div class="muted" style="font-size:.75rem">Value</div><div class="mono" style="font-size:1.375rem;font-weight:600">$72,000</div></div>
+        <div><div class="muted" style="font-size:.75rem">Probability of close</div><div class="mono" style="font-size:1.375rem;font-weight:600">75%</div></div>
+        <div><div class="muted" style="font-size:.75rem">Expected revenue</div><div class="mono" style="font-size:1.375rem;font-weight:600">$54,000</div></div>
+        <div><div class="muted" style="font-size:.75rem">Expected close</div><div class="mono" style="font-size:1.375rem;font-weight:600;color:var(--raspberry-text)">Nov 22, 2026</div></div>
+      </div>
+    </section>
+
+    <div class="detail">
+      <section class="panel">
+        <h2 style="margin-bottom:1rem">Details</h2>
+        <dl class="fields">
+          <div><dt>Organization</dt><dd><a href="organization-detail.html">Northwind Logistics</a></dd></div>
+          <div><dt>Main contact</dt><dd><a href="contact-detail.html">Marcus Bell</a></dd></div>
+          <div><dt>Stage</dt><dd><span class="stage"><i class="s-negotiation"></i>Negotiation</span></dd></div>
+          <div><dt>Probability</dt><dd class="mono">75% <span class="faint" style="font-family:var(--font-sans);font-size:.75rem">· usual for Negotiation</span></dd></div>
+        </dl>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Timeline</h2><button class="btn btn-sm btn-primary"><i data-icon="plus"></i>Log activity</button></div>
+        <ol class="timeline">
+          <li><span class="type-icon t-call"><i data-icon="call"></i></span><div class="card"><div class="card-head"><b>Call with Marcus Bell</b><span class="when">Nov 29, 2026</span></div>Agreed a 12-month term. Legal review next week.<div><span class="follow"><i data-icon="calendar"></i>Follow up Dec 4</span></div></div></li>
+          <li><span class="type-icon t-stage"><i data-icon="stage"></i></span><div class="card stage-change"><div class="card-head"><span>Moved from Proposal to Negotiation</span><span class="when">Nov 10, 2026</span></div></div></li>
+          <li><span class="type-icon t-email"><i data-icon="email"></i></span><div class="card"><div class="card-head"><b>Email to Marcus Bell</b><span class="when">Nov 3, 2026</span></div>Sent proposal with three pricing options.</div></li>
+          <li><span class="type-icon t-stage"><i data-icon="stage"></i></span><div class="card stage-change"><div class="card-head"><span>Moved from Qualified to Proposal</span><span class="when">Oct 28, 2026</span></div></div></li>
+          <li><span class="type-icon t-stage"><i data-icon="stage"></i></span><div class="card stage-change"><div class="card-head"><span>Moved from New to Qualified</span><span class="when">Oct 14, 2026</span></div></div></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup A · Ledger · Accountable</title>
+<!-- Mockup A, "Ledger": calm and structured. Midnight sidebar, white panels, Cerulean stage ramp. Add #pipeline to the address for the board. -->
+<link rel="stylesheet" href="a-ledger-assets/styles.css">
+<style>
+  .row2 { grid-template-columns: 2fr 1fr; margin-bottom: 1rem; }
+  .row3 { grid-template-columns: 1.15fr 1fr 1fr; }
+  .fu-group { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-muted); margin: .25rem 0 0; }
+
+  .kb-toast { position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: var(--midnight); color: #fff; font-size: .75rem; border-radius: 8px; padding: .5rem .625rem; z-index: 2; }
+  .kb-toast kbd { background: rgba(255,255,255,.15); color: #fff; box-shadow: none; }
+  .deal-card { position: relative; }
+  .col-more { text-align: center; font-size: .75rem; color: var(--ink-muted); padding: .375rem 0; }
+
+  .view[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" data-active="dashboard"></aside>
+  <main class="main view" id="dashboard">
+    <header class="page-head">
+      <div>
+        <h1>Good afternoon</h1>
+        <p>Sunday, Nov 29, 2026 · Here is how sales are going.</p>
+      </div>
+      <button class="btn btn-primary"><i data-icon="plus"></i>New deal</button>
+    </header>
+
+    <section class="grid kpis" aria-label="Key figures">
+      <div class="panel kpi">
+        <div class="label"><span class="kpi-dot" style="background:var(--stage-proposal)"></span>Open pipeline</div>
+        <div class="value">$1,230,000</div>
+        <div class="delta">50 open deals</div>
+      </div>
+      <div class="panel kpi">
+        <div class="label"><span class="kpi-dot" style="background:var(--marigold)"></span>Expected revenue</div>
+        <div class="value">$414,200</div>
+        <div class="delta">Value × probability of close</div>
+      </div>
+      <div class="panel kpi">
+        <div class="label"><span class="kpi-dot" style="background:var(--sea-green)"></span>Won in November</div>
+        <div class="value">$163,000</div>
+        <div class="delta"><span class="up">+27%</span> on October · 10 deals</div>
+      </div>
+      <div class="panel kpi">
+        <div class="label"><span class="kpi-dot" style="background:var(--raspberry)"></span>Follow-ups overdue</div>
+        <div class="value">3</div>
+        <div class="delta">5 more due in the next 7 days</div>
+      </div>
+    </section>
+
+    <section class="grid row2">
+      <div class="panel chart">
+        <div class="panel-head">
+          <div><h2>Revenue won</h2><p>Last 6 months, in US dollars</p></div>
+          <div class="legend"><span><i style="background:var(--sea-green)"></i>Revenue won</span></div>
+        </div>
+        <svg viewBox="0 0 600 220" role="img" aria-label="Revenue won by month: Jun $84K, Jul $112K, Aug $96K, Sep $141K, Oct $128K, Nov $163K">
+          <defs>
+            <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#06D6A0" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#06D6A0" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#E3EAEC" stroke-width="1">
+            <line x1="40" x2="590" y1="190" y2="190"/><line x1="40" x2="590" y1="133.3" y2="133.3" stroke-dasharray="3 4"/>
+            <line x1="40" x2="590" y1="76.7" y2="76.7" stroke-dasharray="3 4"/><line x1="40" x2="590" y1="20" y2="20" stroke-dasharray="3 4"/>
+          </g>
+          <text x="0" y="194">$0</text><text x="0" y="137">$60K</text><text x="0" y="80">$120K</text><text x="0" y="24">$180K</text>
+          <path d="M60 110.7 L164 84.2 L268 99.3 L372 56.8 L476 69.1 L580 36.1 L580 190 L60 190Z" fill="url(#area)"/>
+          <path d="M60 110.7 L164 84.2 L268 99.3 L372 56.8 L476 69.1 L580 36.1" fill="none" stroke="#06D6A0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <g fill="#fff" stroke="#06D6A0" stroke-width="2.5">
+            <circle cx="60" cy="110.7" r="4"/><circle cx="164" cy="84.2" r="4"/><circle cx="268" cy="99.3" r="4"/>
+            <circle cx="372" cy="56.8" r="4"/><circle cx="476" cy="69.1" r="4"/><circle cx="580" cy="36.1" r="5.5"/>
+          </g>
+          <g transform="translate(520 0)">
+            <rect x="0" y="-2" width="76" height="24" rx="6" fill="#073B4C"/>
+            <text x="38" y="14" text-anchor="middle" style="fill:#fff;font-weight:600">$163K</text>
+          </g>
+          <g text-anchor="middle"><text x="60" y="212">Jun</text><text x="164" y="212">Jul</text><text x="268" y="212">Aug</text><text x="372" y="212">Sep</text><text x="476" y="212">Oct</text><text x="580" y="212">Nov</text></g>
+        </svg>
+      </div>
+
+      <div class="panel chart">
+        <div class="panel-head">
+          <div><h2>Deals won</h2><p>Number of deals, last 6 months</p></div>
+        </div>
+        <svg viewBox="0 0 300 220" role="img" aria-label="Deals won by month: Jun 5, Jul 7, Aug 6, Sep 9, Oct 8, Nov 10">
+          <g stroke="#E3EAEC"><line x1="24" x2="296" y1="190" y2="190"/><line x1="24" x2="296" y1="110" y2="110" stroke-dasharray="3 4"/><line x1="24" x2="296" y1="30" y2="30" stroke-dasharray="3 4"/></g>
+          <text x="0" y="194">0</text><text x="0" y="114">6</text><text x="0" y="34">12</text>
+          <g fill="#F78C6B">
+            <rect x="34" y="123.3" width="30" height="66.7" rx="5"/>
+            <rect x="78" y="96.7" width="30" height="93.3" rx="5"/>
+            <rect x="122" y="110" width="30" height="80" rx="5"/>
+            <rect x="166" y="70" width="30" height="120" rx="5"/>
+            <rect x="210" y="83.3" width="30" height="106.7" rx="5"/>
+          </g>
+          <rect x="254" y="56.7" width="30" height="133.3" rx="5" fill="#073B4C"/>
+          <g text-anchor="middle" style="font-weight:600">
+            <text x="49" y="116">5</text><text x="93" y="90">7</text><text x="137" y="103">6</text><text x="181" y="63">9</text><text x="225" y="76">8</text><text x="269" y="50" style="fill:#073B4C">10</text>
+          </g>
+          <g text-anchor="middle"><text x="49" y="212">Jun</text><text x="93" y="212">Jul</text><text x="137" y="212">Aug</text><text x="181" y="212">Sep</text><text x="225" y="212">Oct</text><text x="269" y="212">Nov</text></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="grid row3">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Sales funnel</h2><p>Open value at each stage</p></div>
+          <a href="pipeline.html">Open pipeline</a>
+        </div>
+        <div class="funnel-row"><span class="stage"><i class="s-new"></i>New</span><div class="funnel-track"><div class="funnel-fill s-new" style="width:100%">18</div></div><span class="amt">$412K</span></div>
+        <div class="funnel-row"><span class="stage"><i class="s-qualified"></i>Qualified</span><div class="funnel-track"><div class="funnel-fill s-qualified" style="width:82%">14</div></div><span class="amt">$338K</span></div>
+        <div class="funnel-row"><span class="stage"><i class="s-proposal"></i>Proposal</span><div class="funnel-track"><div class="funnel-fill s-proposal" style="width:69%;color:#fff">11</div></div><span class="amt">$286K</span></div>
+        <div class="funnel-row"><span class="stage"><i class="s-negotiation"></i>Negotiation</span><div class="funnel-track"><div class="funnel-fill s-negotiation" style="width:47%;color:#fff">7</div></div><span class="amt">$194K</span></div>
+        <div class="funnel-row" style="margin-top:.5rem"><span class="stage"><i class="s-won"></i>Won</span><div class="funnel-track"><div class="funnel-fill s-won" style="width:40%">10</div></div><span class="amt">$163K</span></div>
+        <p class="faint" style="margin:.75rem 0 0;font-size:.75rem">Won shows November. Bar labels are the number of deals.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>Follow-ups</h2><p>Overdue and due in the next 7 days</p></div></div>
+        <p class="fu-group">Overdue · 3</p>
+        <ul class="list">
+          <li><span class="check" role="checkbox" aria-checked="false" aria-label="Mark done"></span><div class="body"><div class="primary">Send revised quote</div><div class="meta">Priya Raman · Brightline Solar</div></div><span class="when due-overdue">Nov 24</span></li>
+          <li><span class="check" role="checkbox" aria-checked="false" aria-label="Mark done"></span><div class="body"><div class="primary">Call about contract terms</div><div class="meta">Marcus Bell · Northwind Logistics</div></div><span class="when due-overdue">Nov 26</span></li>
+          <li><span class="check" role="checkbox" aria-checked="false" aria-label="Mark done"></span><div class="body"><div class="primary">Check in after demo</div><div class="meta">Elena Ortiz · Kestrel Analytics</div></div><span class="when due-overdue">Nov 27</span></li>
+        </ul>
+        <p class="fu-group" style="margin-top:.5rem">Coming up · 5</p>
+        <ul class="list">
+          <li><span class="check" role="checkbox" aria-checked="false" aria-label="Mark done"></span><div class="body"><div class="primary">Book onsite visit</div><div class="meta">Tom Haley · Meridian Foods</div></div><span class="when">Today</span></li>
+          <li><span class="check" role="checkbox" aria-checked="false" aria-label="Mark done"></span><div class="body"><div class="primary">Send case studies</div><div class="meta">Aisha Khan · Alder Health</div></div><span class="when">Dec 1</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h2>Recent activity</h2><p>Newest first</p></div><a href="#">View all</a></div>
+        <ul class="list">
+          <li><span class="type-icon t-stage"><i data-icon="stage"></i></span><div class="body"><div><b>Tidewater Marine refit</b> moved from Proposal to Negotiation</div><div class="meta">Tidewater Marine</div></div><span class="when">2h</span></li>
+          <li><span class="type-icon t-call"><i data-icon="call"></i></span><div class="body"><div>Call with <b>Marcus Bell</b></div><div class="meta">Agreed a 12-month term</div></div><span class="when">4h</span></li>
+          <li><span class="type-icon t-stage"><i data-icon="stage"></i></span><div class="body"><div><b>Alder Health renewal</b> moved from Negotiation to Won</div><div class="meta">$24,000</div></div><span class="when">Yesterday</span></li>
+          <li><span class="type-icon t-email"><i data-icon="email"></i></span><div class="body"><div>Email to <b>Priya Raman</b></div><div class="meta">Sent proposal PDF</div></div><span class="when">Nov 27</span></li>
+          <li><span class="type-icon t-note"><i data-icon="note"></i></span><div class="body"><div>Note on <b>Kestrel Analytics</b></div><div class="meta">Budget approved for Q1</div></div><span class="when">Nov 26</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <main class="main view" id="pipeline" hidden>
+    <header class="page-head">
+      <div><h1>Pipeline</h1><p>Drag a card to change its stage or its place in a column</p></div>
+      <div class="board-totals">
+        <div><div class="t-label">Open value</div><div class="t-value">$1,230,000</div></div>
+        <div><div class="t-label">Expected revenue</div><div class="t-value">$414,200</div></div>
+        <div><div class="t-label">Open deals</div><div class="t-value">50</div></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <span class="keyboard-hint">Keyboard: focus a card, press <kbd>Space</kbd> to pick it up, <kbd>←</kbd><kbd>→</kbd> to change stage, <kbd>↑</kbd><kbd>↓</kbd> to change place, <kbd>Space</kbd> to drop</span>
+      <span class="spacer"></span>
+      <span class="legend"><span><i style="background:var(--raspberry)"></i>Past expected close date</span></span>
+    </div>
+
+    <div class="board">
+      <section class="column" aria-label="New">
+        <div class="col-head">
+          <div class="col-title"><h2 style="font-size:.875rem">New</h2><span class="count">18</span></div>
+          <div class="col-sums"><span>$412,000</span><span title="Expected revenue">exp $41,200</span></div>
+          <div class="col-bar s-new"></div>
+        </div>
+        <article class="deal-card"><div class="name">Summit site safety pilot</div><div class="org">Summit Ridge Builders</div><div class="foot"><span class="value">$26,000</span><span class="when">Jan 30</span></div></article>
+        <article class="deal-card"><div class="name">Kestrel training days</div><div class="org">Kestrel Analytics</div><div class="foot"><span class="value">$40,000</span><span class="when">Feb 2</span></div></article>
+        <article class="deal-card"><div class="name">Fernway learning portal</div><div class="org">Fernway Schools</div><div class="foot"><span class="value">$22,000</span><span class="when">Feb 14</span></div></article>
+        <div class="col-more">15 more · scroll</div>
+        <button class="btn btn-sm add-in-col"><i data-icon="plus"></i>Add deal</button>
+      </section>
+
+      <section class="column" aria-label="Qualified">
+        <div class="col-head">
+          <div class="col-title"><h2 style="font-size:.875rem">Qualified</h2><span class="count">14</span></div>
+          <div class="col-sums"><span>$338,000</span><span>exp $84,500</span></div>
+          <div class="col-bar s-qualified"></div>
+        </div>
+        <article class="deal-card"><div class="name">Meridian cold-chain sensors</div><div class="org">Meridian Foods</div><div class="foot"><span class="value">$38,200</span><span class="when">Jan 9</span></div></article>
+        <div class="drop-slot" aria-hidden="true"></div>
+        <article class="deal-card"><div class="name">Kestrel support plan</div><div class="org">Kestrel Analytics</div><div class="foot"><span class="value">$54,000</span><span class="when">Jan 15</span></div></article>
+        <div class="col-more">12 more · scroll</div>
+        <button class="btn btn-sm add-in-col"><i data-icon="plus"></i>Add deal</button>
+      </section>
+
+      <section class="column" aria-label="Proposal">
+        <div class="col-head">
+          <div class="col-title"><h2 style="font-size:.875rem">Proposal</h2><span class="count">11</span></div>
+          <div class="col-sums"><span>$286,000</span><span>exp $143,000</span></div>
+          <div class="col-bar s-proposal"></div>
+        </div>
+        <article class="deal-card late"><div class="name">Brightline fleet monitoring</div><div class="org">Brightline Solar</div><div class="foot"><span class="value">$48,000</span><span class="chip chip-late">Late</span></div></article>
+        <article class="deal-card dragging"><div class="name">Harbor &amp; Pine scheduling</div><div class="org">Harbor &amp; Pine Dental</div><div class="foot"><span class="value">$9,800</span><span class="when">Dec 20</span></div></article>
+        <article class="deal-card"><div class="name">Kestrel data platform</div><div class="org">Kestrel Analytics</div><div class="foot"><span class="value">$120,000</span><span class="when">Dec 18</span></div></article>
+        <div class="col-more">8 more · scroll</div>
+        <button class="btn btn-sm add-in-col"><i data-icon="plus"></i>Add deal</button>
+      </section>
+
+      <section class="column" aria-label="Negotiation">
+        <div class="col-head">
+          <div class="col-title"><h2 style="font-size:.875rem">Negotiation</h2><span class="count">7</span></div>
+          <div class="col-sums"><span>$194,000</span><span>exp $145,500</span></div>
+          <div class="col-bar s-negotiation"></div>
+        </div>
+        <article class="deal-card late focus-demo" tabindex="0"><div class="name">Northwind route planning</div><div class="org">Northwind Logistics</div><div class="foot"><span class="value">$72,000</span><span class="chip chip-late">Late</span></div>
+          <div class="kb-toast" role="status">Picked up. Use arrow keys to move, <kbd>Space</kbd> to drop, <kbd>Esc</kbd> to cancel.</div></article>
+        <div style="height:78px"></div>
+        <article class="deal-card"><div class="name">Tidewater Marine refit</div><div class="org">Tidewater Marine</div><div class="foot"><span class="value">$95,000</span><span class="when">Dec 12</span></div></article>
+        <div class="col-more">5 more · scroll</div>
+        <button class="btn btn-sm add-in-col"><i data-icon="plus"></i>Add deal</button>
+      </section>
+
+      <section class="column closed" aria-label="Won">
+        <div class="col-head">
+          <div class="col-title"><h2 style="font-size:.875rem">Won</h2><span class="count">45</span></div>
+          <div class="col-sums"><span>$724,000</span><span>exp $724,000</span></div>
+          <div class="col-bar s-won"></div>
+        </div>
+        <article class="deal-card"><div class="name">Alder Health renewal</div><div class="org">Alder Health</div><div class="foot"><span class="value">$24,000</span><span class="when">Nov 28</span></div></article>
+        <article class="deal-card"><div class="name">Meridian label printers</div><div class="org">Meridian Foods</div><div class="foot"><span class="value">$20,000</span><span class="when">Nov 19</span></div></article>
+        <div class="col-more">43 more · scroll</div>
+        <button class="btn btn-sm add-in-col"><i data-icon="plus"></i>Add deal</button>
+      </section>
+
+      <section class="column closed" aria-label="Lost">
+        <div class="col-head">
+          <div class="col-title"><h2 style="font-size:.875rem">Lost</h2><span class="count">12</span></div>
+          <div class="col-sums"><span>$188,000</span><span>exp $0</span></div>
+          <div class="col-bar s-lost"></div>
+        </div>
+        <article class="deal-card"><div class="name">Copperleaf brand refresh</div><div class="org">Copperleaf Studio</div><div class="foot"><span class="value">$12,500</span><span class="when">Oct 30</span></div></article>
+        <div class="col-more">11 more · scroll</div>
+        <button class="btn btn-sm add-in-col"><i data-icon="plus"></i>Add deal</button>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="a-ledger-assets/shell.js"></script>
+<script>
+  function show() {
+    const pipe = location.hash === '#pipeline';
+    document.getElementById('dashboard').hidden = pipe;
+    document.getElementById('pipeline').hidden = !pipe;
+    document.querySelectorAll('.nav a').forEach(a => {
+      const k = a.textContent.trim();
+      if ((pipe && k === 'Pipeline') || (!pipe && k === 'Dashboard')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (k === 'Pipeline') a.href = '#pipeline';
+      if (k === 'Dashboard') a.href = '#';
+    });
+  }
+  addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>

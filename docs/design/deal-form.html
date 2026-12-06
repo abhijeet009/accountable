@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New deal · Accountable</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { height: 900px; overflow: hidden; }
+  iframe.bg { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .error svg { width: 13px; height: 13px; }
+</style>
+</head>
+<body>
+<iframe class="bg" src="deals.html" title="Deals (background)" aria-hidden="true" tabindex="-1"></iframe>
+<div class="scrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+    <div class="modal-head">
+      <div><h2 id="dlg-title" style="font-size:1.25rem">New deal</h2><p class="muted" style="margin:.25rem 0 0">Fields marked <span style="color:var(--raspberry-text)">*</span> are required.</p></div>
+      <button class="icon-btn" aria-label="Close"><i data-icon="close"></i></button>
+    </div>
+    <form class="modal-body form" novalidate>
+      <div class="field full">
+        <label for="f-name">Deal name <span class="req">*</span></label>
+        <input id="f-name" class="input invalid" aria-invalid="true" aria-describedby="e-name">
+        <div class="error" id="e-name"><i data-icon="alert"></i>Enter a name for the deal.</div>
+      </div>
+      <div class="field">
+        <label for="f-org">Organization</label>
+        <select id="f-org" class="select"><option>Kestrel Analytics</option></select>
+      </div>
+      <div class="field">
+        <label for="f-contact">Main contact</label>
+        <select id="f-contact" class="select"><option>Elena Ortiz</option></select>
+        <div class="hint">Contacts at Kestrel Analytics are listed first.</div>
+      </div>
+      <div class="field">
+        <label for="f-stage">Stage <span class="req">*</span></label>
+        <select id="f-stage" class="select"><option>Proposal</option></select>
+      </div>
+      <div class="field">
+        <label for="f-prob">Probability of close</label>
+        <div class="input-affix"><input id="f-prob" class="input invalid" value="120" aria-invalid="true" aria-describedby="e-prob" style="padding-left:.75rem"></div>
+        <div class="error" id="e-prob"><i data-icon="alert"></i>Enter a number from 0 to 100.</div>
+      </div>
+      <div class="field">
+        <label for="f-value">Value (USD) <span class="req">*</span></label>
+        <div class="input-affix"><span>$</span><input id="f-value" class="input invalid" value="-5000" aria-invalid="true" aria-describedby="e-value"></div>
+        <div class="error" id="e-value"><i data-icon="alert"></i>Value can’t be negative.</div>
+      </div>
+      <div class="field">
+        <label for="f-close">Expected close date</label>
+        <input id="f-close" class="input mono" value="Dec 18, 2026">
+      </div>
+    </form>
+    <div class="modal-foot">
+      <button class="btn btn-ghost">Cancel</button>
+      <button class="btn btn-primary">Save deal</button>
+    </div>
+  </div>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>

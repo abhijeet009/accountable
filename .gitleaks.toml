@@ -1,0 +1,14 @@
+# Default gitleaks rules. The local .env is git-ignored and is meant to hold secrets,
+# and installed dependencies and build output are not ours to scan.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Git-ignored local secrets file and generated directories"
+paths = [
+  '''(^|/)\.env$''',
+  '''(^|/)node_modules/''',
+  '''(^|/)\.venv/''',
+  '''(^|/)\.git/''',
+  '''(^|/)(coverage|htmlcov|dist|test-results|playwright-report)/''',
+]

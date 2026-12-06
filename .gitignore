@@ -77,3 +77,7 @@ Thumbs.db
 logs/
 *.log
 tmp/
+
+# Accountable
+data/
+frontend/openapi.json

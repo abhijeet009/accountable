@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deals · Accountable</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" data-active="deals"></aside>
+  <main class="main">
+    <header class="page-head">
+      <div><h1>Deals</h1><p>Every potential sale, open and closed</p></div>
+      <button class="btn btn-primary"><i data-icon="plus"></i>New deal</button>
+    </header>
+
+    <div class="toolbar">
+      <label class="search"><i data-icon="search"></i><input class="input" type="search" placeholder="Search deal, organization, contact, stage" aria-label="Search deals"></label>
+      <span class="spacer"></span>
+      <span class="muted">74 deals · <span class="mono">$1,230,000</span> open</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><button>Deal</button></th>
+            <th><button>Organization</button></th>
+            <th><button>Main contact</button></th>
+            <th><button>Stage</button></th>
+            <th class="num"><button>Value</button></th>
+            <th class="num"><button>Probability</button></th>
+            <th aria-sort="ascending"><button>Close date <span class="sort"><i data-icon="sortdown"></i></span></button></th>
+            <th><span hidden>Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="late"><td><a class="primary" href="deal-detail.html">Brightline fleet monitoring</a></td><td>Brightline Solar</td><td>Priya Raman</td><td><span class="stage"><i class="s-proposal"></i>Proposal</span></td><td class="num mono">$48,000</td><td class="num mono">50%</td><td><span class="mono">Nov 15, 2026</span> <span class="chip chip-late">Late</span></td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr class="late"><td><a class="primary" href="deal-detail.html">Northwind route planning</a></td><td>Northwind Logistics</td><td>Marcus Bell</td><td><span class="stage"><i class="s-negotiation"></i>Negotiation</span></td><td class="num mono">$72,000</td><td class="num mono">75%</td><td><span class="mono">Nov 22, 2026</span> <span class="chip chip-late">Late</span></td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="deal-detail.html">Alder Health renewal</a></td><td>Alder Health</td><td>Aisha Khan</td><td><span class="stage"><i class="s-won"></i>Won</span></td><td class="num mono">$24,000</td><td class="num mono">100%</td><td><span class="mono">Nov 28, 2026</span></td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="deal-detail.html">Tidewater Marine refit</a></td><td>Tidewater Marine</td><td>Owen Price</td><td><span class="stage"><i class="s-negotiation"></i>Negotiation</span></td><td class="num mono">$95,000</td><td class="num mono">75%</td><td><span class="mono">Dec 12, 2026</span></td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="deal-detail.html">Kestrel data platform</a></td><td>Kestrel Analytics</td><td>Elena Ortiz</td><td><span class="stage"><i class="s-proposal"></i>Proposal</span></td><td class="num mono">$120,000</td><td class="num mono">60%</td><td><span class="mono">Dec 18, 2026</span></td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="deal-detail.html">Meridian cold-chain sensors</a></td><td>Meridian Foods</td><td>Tom Haley</td><td><span class="stage"><i class="s-qualified"></i>Qualified</span></td><td class="num mono">$38,200</td><td class="num mono">25%</td><td><span class="mono">Jan 9, 2027</span></td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="deal-detail.html">Summit site safety pilot</a></td><td>Summit Ridge Builders</td><td>Grace Lin</td><td><span class="stage"><i class="s-new"></i>New</span></td><td class="num mono">$26,000</td><td class="num mono">10%</td><td><span class="mono">Jan 30, 2027</span></td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="deal-detail.html">Copperleaf brand refresh</a></td><td>Copperleaf Studio</td><td>Nina Shaw</td><td><span class="stage"><i class="s-lost"></i>Lost</span></td><td class="num mono">$12,500</td><td class="num mono">0%</td><td><span class="mono">Oct 30, 2026</span></td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+        </tbody>
+      </table>
+      <div class="table-foot"><span>Showing 1–8 of 74</span><div class="pager"><button class="btn btn-sm" disabled>Previous</button><button class="btn btn-sm">Next</button></div></div>
+    </div>
+  </main>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>

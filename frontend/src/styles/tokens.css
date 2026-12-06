@@ -1,0 +1,51 @@
+/* Design tokens from docs/design/styles.css (mockup C, Command). */
+:root {
+  /* Brand */
+  --sea-green: #06d6a0;
+  --marigold: #ffc145;
+  --coral: #f78c6b;
+  --cerulean: #118ab2;
+  --raspberry: #ef476f;
+  --midnight: #073b4c;
+  --sea-mist: #cdd8db;
+
+  /* Darkened for text on light backgrounds (AA 4.5:1 on white) */
+  --sea-green-text: #03775a;
+  --marigold-text: #8a5a00;
+  --coral-text: #a8432a;
+  --cerulean-text: #0e7397;
+  --raspberry-text: #c42a50;
+
+  /* Tints for chips and fills */
+  --sea-green-tint: #ddf8ef;
+  --marigold-tint: #fff2d6;
+  --coral-tint: #fde6de;
+  --cerulean-tint: #dceff6;
+  --raspberry-tint: #fce1e8;
+
+  /* Surfaces */
+  --page: #f0f4f5;
+  --panel: #ffffff;
+  --sunken: #f6f8f9;
+  --ink: var(--midnight);
+  --ink-muted: #4e6b75;
+  --ink-faint: #7c939a; /* icons and rules only: under 4.5:1 for text */
+  --rule: #e3eaec;
+
+  /* Pipeline stages: open stages are a Midnight ramp, Won is Sea Green, Lost is Raspberry */
+  --stage-new: #9db4bc;
+  --stage-qualified: #6a8d99;
+  --stage-proposal: #3a6676;
+  --stage-negotiation: #073b4c;
+  --stage-won: #06d6a0;
+  --stage-lost: #ef476f;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(7, 59, 76, 0.05), 0 4px 16px rgba(7, 59, 76, 0.05);
+  --focus: 0 0 0 2px #ffffff, 0 0 0 4px var(--cerulean);
+
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}

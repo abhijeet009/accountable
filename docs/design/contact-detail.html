@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elena Ortiz · Accountable</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" data-active="contacts"></aside>
+  <main class="main">
+    <div class="crumbs"><a href="contacts.html">Contacts</a> / Elena Ortiz</div>
+    <header class="page-head">
+      <div class="record-title" style="margin:0">
+        <span class="avatar" style="background:var(--marigold-tint);color:var(--marigold-text)">EO</span>
+        <div><h1>Elena Ortiz</h1><p style="margin:.125rem 0 0" class="muted">Head of Operations at <a href="organization-detail.html">Kestrel Analytics</a></p></div>
+      </div>
+      <div style="display:flex;gap:.5rem;align-items:center"><span class="chip chip-qualified">Qualified</span><button class="btn"><i data-icon="edit"></i>Edit</button><button class="btn"><i data-icon="trash"></i>Delete</button></div>
+    </header>
+
+    <div class="detail">
+      <div class="grid">
+        <section class="panel">
+          <h2 style="margin-bottom:1rem">Details</h2>
+          <dl class="fields">
+            <div><dt>Email</dt><dd><a href="#">elena@kestrel.io</a></dd></div>
+            <div><dt>Phone</dt><dd class="mono">(415) 555-0142</dd></div>
+            <div><dt>Job title</dt><dd>Head of Operations</dd></div>
+            <div><dt>Organization</dt><dd><a href="organization-detail.html">Kestrel Analytics</a></dd></div>
+            <div><dt>Status</dt><dd><span class="chip chip-qualified">Qualified</span></dd></div>
+          </dl>
+        </section>
+        <section class="panel">
+          <h2 style="margin-bottom:.75rem">Deals</h2>
+          <ul class="list">
+            <li><div class="body"><a class="primary" href="deal-detail.html">Kestrel data platform</a><div class="meta"><span class="stage"><i class="s-proposal"></i>Proposal</span></div></div><span class="mono" style="font-weight:600">$120,000</span></li>
+            <li><div class="body"><a class="primary" href="deal-detail.html">Kestrel support plan</a><div class="meta"><span class="stage"><i class="s-qualified"></i>Qualified</span></div></div><span class="mono" style="font-weight:600">$54,000</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Timeline</h2><span class="muted">Newest first</span></div>
+        <div class="composer">
+          <div class="segmented" role="group" aria-label="Activity type">
+            <button aria-pressed="false">Note</button><button aria-pressed="true">Call</button><button aria-pressed="false">Email</button>
+          </div>
+          <textarea class="textarea" rows="2" aria-label="Description" style="margin-top:.625rem;background:#fff">Walked through pricing tiers. She wants the annual plan quoted.</textarea>
+          <div class="row">
+            <label class="muted" style="font-size:.8125rem">Happened</label><input class="input mono" style="width:150px;background:#fff" value="Nov 29, 2026">
+            <label class="muted" style="font-size:.8125rem;margin-left:.5rem">Follow up on</label><input class="input mono" style="width:150px;background:#fff" value="Dec 3, 2026">
+            <span class="spacer"></span><button class="btn btn-primary">Log call</button>
+          </div>
+        </div>
+        <ol class="timeline">
+          <li><span class="type-icon t-note"><i data-icon="note"></i></span><div class="card"><div class="card-head"><b>Note</b><span class="when">Nov 26, 2026</span></div>Budget approved for Q1. Jonah signs off anything over $100,000.<div><span class="follow"><i data-icon="calendar" ></i>Follow up Nov 27 · <span class="due-overdue">Overdue</span></span></div></div></li>
+          <li><span class="type-icon t-stage"><i data-icon="stage"></i></span><div class="card stage-change"><div class="card-head"><span><b style="color:var(--ink)">Kestrel data platform</b> moved from Qualified to Proposal</span><span class="when">Nov 20, 2026</span></div></div></li>
+          <li><span class="type-icon t-email"><i data-icon="email"></i></span><div class="card"><div class="card-head"><b>Email</b><span class="when">Nov 18, 2026</span></div>Sent the proposal and two customer references.<div class="meta muted" style="font-size:.75rem;margin-top:.375rem">On deal: Kestrel data platform</div></div></li>
+          <li><span class="type-icon t-call"><i data-icon="call"></i></span><div class="card"><div class="card-head"><b>Call</b><span class="when">Nov 11, 2026</span></div>Discovery call. Current tool can’t handle more than 20 data sources.<div><span class="follow" style="color:var(--sea-green-text)"><i data-icon="check"></i>Follow-up done</span></div></div></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="shell.js"></script>
+<style>.follow svg{width:12px;height:12px}</style>
+</body>
+</html>

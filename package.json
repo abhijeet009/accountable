@@ -1,0 +1,25 @@
+{
+  "name": "accountable",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "e2e"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node scripts/test.mjs",
+    "seed": "node scripts/seed.mjs",
+    "gen:api": "node scripts/gen-api.mjs",
+    "check": "node scripts/check.mjs",
+    "check:quick": "node scripts/check.mjs --quick",
+    "format": "npm run format -w frontend && uv run ruff format backend",
+    "prepare": "lefthook install"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "lefthook": "^2.3.1"
+  }
+}

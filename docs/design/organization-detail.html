@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Analytics · Accountable</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" data-active="orgs"></aside>
+  <main class="main">
+    <div class="crumbs"><a href="organizations.html">Organizations</a> / Kestrel Analytics</div>
+    <header class="page-head">
+      <div><h1>Kestrel Analytics</h1><p>Software · <a href="#">kestrel.io</a></p></div>
+      <div style="display:flex;gap:.5rem"><button class="btn"><i data-icon="edit"></i>Edit</button><button class="btn"><i data-icon="trash"></i>Delete</button></div>
+    </header>
+
+    <div class="detail">
+      <div class="grid">
+        <section class="panel">
+          <h2 style="margin-bottom:1rem">Details</h2>
+          <dl class="fields">
+            <div><dt>Industry</dt><dd>Software</dd></div>
+            <div><dt>Website</dt><dd><a href="#">kestrel.io</a></dd></div>
+            <div><dt>Notes</dt><dd style="font-weight:400">Series B analytics company, 140 staff. Buying committee is Ops and Finance. Prefers annual billing.</dd></div>
+          </dl>
+        </section>
+        <section class="panel">
+          <h2 style="margin-bottom:.75rem">At a glance</h2>
+          <dl class="fields" style="grid-template-columns:1fr 1fr">
+            <div><dt>Open deals</dt><dd class="mono">4</dd></div>
+            <div><dt>Open value</dt><dd class="mono">$214,000</dd></div>
+            <div><dt>Won to date</dt><dd class="mono">$86,000</dd></div>
+            <div><dt>Contacts</dt><dd class="mono">7</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-head"><h2>Contacts</h2><button class="btn btn-sm"><i data-icon="plus"></i>Add contact</button></div>
+          <ul class="list">
+            <li><span class="avatar" style="background:var(--marigold-tint);color:var(--marigold-text)">EO</span><div class="body"><a class="primary" href="contact-detail.html">Elena Ortiz</a><div class="meta">Head of Operations · elena@kestrel.io</div></div><span class="chip chip-qualified">Qualified</span></li>
+            <li><span class="avatar" style="background:var(--sea-green-tint);color:var(--sea-green-text)">JF</span><div class="body"><a class="primary" href="contact-detail.html">Jonah Fields</a><div class="meta">CFO · jonah.fields@kestrel.io</div></div><span class="chip chip-customer">Customer</span></li>
+            <li><span class="avatar" style="background:var(--cerulean-tint);color:var(--cerulean-text)">RM</span><div class="body"><a class="primary" href="contact-detail.html">Ravi Menon</a><div class="meta">Data Engineer · ravi@kestrel.io</div></div><span class="chip chip-lead">Lead</span></li>
+          </ul>
+        </section>
+        <section class="panel" style="padding-bottom:.5rem">
+          <div class="panel-head"><h2>Deals</h2><button class="btn btn-sm"><i data-icon="plus"></i>Add deal</button></div>
+          <table>
+            <thead><tr><th>Deal</th><th>Stage</th><th class="num">Value</th><th>Close date</th></tr></thead>
+            <tbody>
+              <tr><td><a class="primary" href="deal-detail.html">Kestrel data platform</a></td><td><span class="stage"><i class="s-proposal"></i>Proposal</span></td><td class="num mono">$120,000</td><td class="mono">Dec 18, 2026</td></tr>
+              <tr><td><a class="primary" href="deal-detail.html">Kestrel support plan</a></td><td><span class="stage"><i class="s-qualified"></i>Qualified</span></td><td class="num mono">$54,000</td><td class="mono">Jan 15, 2027</td></tr>
+              <tr><td><a class="primary" href="deal-detail.html">Kestrel training days</a></td><td><span class="stage"><i class="s-new"></i>New</span></td><td class="num mono">$40,000</td><td class="mono">Feb 2, 2027</td></tr>
+              <tr><td><a class="primary" href="deal-detail.html">Kestrel pilot</a></td><td><span class="stage"><i class="s-won"></i>Won</span></td><td class="num mono">$86,000</td><td class="mono">Aug 14, 2026</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>

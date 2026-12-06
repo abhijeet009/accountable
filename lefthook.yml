@@ -1,0 +1,36 @@
+# Pre-commit stays quick: format the staged files, then lint, types and secrets. No tests.
+# Run `npx lefthook install` once after cloning (npm install does it too).
+pre-commit:
+  jobs:
+    - name: format
+      group:
+        parallel: false
+        jobs:
+          - name: prettier
+            glob: "frontend/**/*.{ts,tsx,js,json,css,html}"
+            exclude: "frontend/src/lib/api-types.ts"
+            run: npx prettier --write {staged_files}
+            stage_fixed: true
+          - name: ruff format
+            glob: "backend/**/*.py"
+            run: uv run ruff format {staged_files}
+            stage_fixed: true
+    - name: checks
+      group:
+        parallel: true
+        jobs:
+          - name: eslint
+            glob: "frontend/**/*.{ts,tsx}"
+            exclude: "frontend/src/lib/api-types.ts"
+            run: npx eslint --max-warnings 0 --no-warn-ignored {staged_files}
+          - name: ruff check
+            glob: "backend/**/*.py"
+            run: uv run ruff check {staged_files}
+          - name: tsc
+            glob: "frontend/**/*.{ts,tsx}"
+            run: npm run typecheck -w frontend
+          - name: ty
+            glob: "backend/**/*.py"
+            run: uv run ty check
+          - name: gitleaks
+            run: gitleaks git --staged --pre-commit --config .gitleaks.toml --redact --no-banner

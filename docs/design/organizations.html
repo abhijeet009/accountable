@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizations · Accountable</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" data-active="orgs"></aside>
+  <main class="main">
+    <header class="page-head">
+      <div><h1>Organizations</h1><p>The companies we do business with</p></div>
+      <button class="btn btn-primary"><i data-icon="plus"></i>New organization</button>
+    </header>
+
+    <div class="toolbar">
+      <label class="search"><span class="sr-only" hidden>Search organizations</span><i data-icon="search"></i><input class="input" type="search" placeholder="Search name, website, industry" aria-label="Search organizations"></label>
+      <span class="spacer"></span>
+      <span class="muted">42 organizations</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th aria-sort="ascending"><button>Name <span class="sort"><i data-icon="sortdown"></i></span></button></th>
+            <th><button>Industry</button></th>
+            <th><button>Website</button></th>
+            <th class="num"><button>Contacts</button></th>
+            <th class="num"><button>Open deals</button></th>
+            <th class="num"><button>Open value</button></th>
+            <th><span hidden>Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a class="primary" href="organization-detail.html">Alder Health</a></td><td>Healthcare</td><td><a href="#">alderhealth.com</a></td><td class="num mono">4</td><td class="num mono">2</td><td class="num mono">$48,000</td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit Alder Health"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete Alder Health"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="organization-detail.html">Brightline Solar</a></td><td>Energy</td><td><a href="#">brightlinesolar.com</a></td><td class="num mono">6</td><td class="num mono">3</td><td class="num mono">$126,500</td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="organization-detail.html">Copperleaf Studio</a></td><td>Design agency</td><td><a href="#">copperleaf.studio</a></td><td class="num mono">2</td><td class="num mono">1</td><td class="num mono">$12,500</td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="organization-detail.html">Fernway Schools</a></td><td>Education</td><td><a href="#">fernway.edu</a></td><td class="num mono">5</td><td class="num mono">2</td><td class="num mono">$36,000</td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="organization-detail.html">Harbor &amp; Pine Dental</a></td><td>Healthcare</td><td><a href="#">harborpine.com</a></td><td class="num mono">3</td><td class="num mono">1</td><td class="num mono">$9,800</td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="organization-detail.html">Kestrel Analytics</a></td><td>Software</td><td><a href="#">kestrel.io</a></td><td class="num mono">7</td><td class="num mono">4</td><td class="num mono">$214,000</td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="organization-detail.html">Meridian Foods</a></td><td>Food &amp; beverage</td><td><a href="#">meridianfoods.com</a></td><td class="num mono">4</td><td class="num mono">2</td><td class="num mono">$58,200</td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="organization-detail.html">Northwind Logistics</a></td><td>Logistics</td><td><a href="#">northwind.co</a></td><td class="num mono">8</td><td class="num mono">3</td><td class="num mono">$182,000</td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="organization-detail.html">Summit Ridge Builders</a></td><td>Construction</td><td><a href="#">summitridge.build</a></td><td class="num mono">3</td><td class="num mono">2</td><td class="num mono">$96,000</td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+          <tr><td><a class="primary" href="organization-detail.html">Tidewater Marine</a></td><td>Manufacturing</td><td><a href="#">tidewatermarine.com</a></td><td class="num mono">5</td><td class="num mono">2</td><td class="num mono">$140,000</td><td><div class="row-actions"><button class="icon-btn" aria-label="Edit"><i data-icon="edit"></i></button><button class="icon-btn" aria-label="Delete"><i data-icon="trash"></i></button></div></td></tr>
+        </tbody>
+      </table>
+      <div class="table-foot"><span>Showing 1–10 of 42</span><div class="pager"><button class="btn btn-sm" disabled>Previous</button><button class="btn btn-sm">Next</button></div></div>
+    </div>
+  </main>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>
